@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Astro Wheel calculator with natal and dodecatemoria layers, aspects, and dignity tables.">
+    <title>Astro Wheel - Dodecatemoria Update</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flex flex-col min-h-screen bg-black text-gray-100">
+
+   <header class="flex-none py-4 px-6 flex justify-end items-center z-20 border-b border-white/5 gap-6">
+        
+        <div class="flex flex-col items-end gap-1 border-r border-white/10 pr-6 mr-2">
+            <span class="text-[9px] text-gray-500 uppercase tracking-wider">House Filter</span>
+            <div class="toggle-switch">
+                <button type="button" id="hf-angle" class="toggle-option active" aria-pressed="true" onclick="toggleHouseFilter('angle')">Ang</button>
+                <button type="button" id="hf-trine" class="toggle-option" aria-pressed="false" onclick="toggleHouseFilter('trine')">Tri</button>
+                <button type="button" id="hf-square" class="toggle-option" aria-pressed="false" onclick="toggleHouseFilter('square')">Sqr</button>
+                <button type="button" id="hf-sextile" class="toggle-option" aria-pressed="false" onclick="toggleHouseFilter('sextile')">Sex</button>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-1 border-r border-white/10 pr-6 mr-2">
+            <span class="text-[9px] text-gray-500 uppercase tracking-wider">Layers </span>
+            <div class="flex gap-2">
+                <div class="toggle-switch">
+                    <button type="button" id="layer-natal" class="toggle-option active" aria-pressed="true" onclick="toggleLayer('natal')">Nat</button>
+                    <button type="button" id="layer-dode" class="toggle-option" aria-pressed="false" onclick="toggleLayer('dode')">Dod</button>
+                </div>
+                <div class="toggle-switch">
+                    <button type="button" id="layer-outer" class="toggle-option active" aria-pressed="true" onclick="toggleLayer('outer')">Modern-3</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-1 border-r border-white/10 pr-6 mr-2">
+            <span class="text-[9px] text-gray-500 uppercase tracking-wider">Nat - Orb</span>
+            <div id="orb-toggle" class="toggle-switch">
+                <button type="button" id="orb-2" class="toggle-option" aria-pressed="false" onclick="setOrb(0)">2°</button>
+                <button type="button" id="orb-4" class="toggle-option active" aria-pressed="true" onclick="setOrb(1)">4°</button>
+                <button type="button" id="orb-6" class="toggle-option" aria-pressed="false" onclick="setOrb(2)">6°</button>
+                <button type="button" id="orb-8" class="toggle-option" aria-pressed="false" onclick="setOrb(3)">8°</button>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-1">
+            <span class="text-[9px] text-gray-500 uppercase tracking-wider">Aspect Mode</span>
+            <div class="flex gap-2"> 
+                <div class="toggle-switch relative">
+                    <button type="button" id="conn-standard" class="toggle-option active" aria-pressed="true" onclick="setConnectionMode('standard')" title="Natal-Natal Aspects">Nat</button>
+                    <button type="button" id="conn-anti" class="toggle-option relative" aria-pressed="false" onclick="setConnectionMode('antiscion')" title="Antiscion">
+                        Anti
+                        <div id="anti-dot" class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full hidden"></div>
+                    </button>
+                    <button type="button" id="conn-para" class="toggle-option relative" aria-pressed="false" onclick="setConnectionMode('parallel')" title="Parallel">
+                        Para
+                        <div id="para-dot" class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full hidden"></div>
+                    </button>
+                </div>
+
+                <div class="toggle-switch relative border border-blue-500/30">
+                    <button type="button" id="conn-dode-dode" class="toggle-option" aria-pressed="false" onclick="setConnectionMode('dode-dode')" title="Dode-Dode Aspects">D-D</button>
+                    <button type="button" id="conn-natal-dode" class="toggle-option" aria-pressed="false" onclick="setConnectionMode('natal-dode')" title="Natal-Dode Aspects">N-D</button>
+                </div>
+
+                <div class="toggle-switch">
+                    <button type="button" id="conn-hide" class="toggle-option" aria-pressed="false" onclick="setConnectionMode('hide')">Off</button>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="flex-1 flex flex-col lg:flex-row relative lg:overflow-x-auto">
+        <h1 class="sr-only">Astro Wheel Dodecatemoria Calculator</h1>
+        
+        <div class="flex-none w-full lg:w-[420px] flex flex-col p-4 z-10 border-r border-white/5 bg-[#050505] overflow-y-auto custom-scrollbar gap-4">
+            <div class="w-full p-4 glass-panel border border-white/10 rounded-xl bg-gray-900/50 shadow-lg shrink-0">
+                <div class="flex flex-col gap-2.5">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="input-group">
+                            <label for="dateInput">Date</label>
+                            <input type="date" id="dateInput" value="1989-12-23" class="apple-input">
+                        </div>
+                        <div class="input-group">
+                            <label for="timeInput">Time</label>
+                            <input type="time" id="timeInput" value="09:54" class="apple-input">
+                        </div>
+                    </div>
+                    <div class="flex gap-2 items-end">
+                        <div class="input-group flex-1">
+                            <label for="citySearch">City Search</label>
+                            <input type="text" id="citySearch" placeholder="Enter city name..." class="apple-input">
+                        </div>
+                        <button type="button" onclick="searchCity()" class="apple-btn apple-btn-secondary h-[30px] mb-[1px]" aria-label="Search city coordinates">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="input-group">
+                            <label for="lat">Lat</label>
+                            <input type="number" id="lat" step="0.0001" value="37.5665" class="apple-input px-1 text-center">
+                        </div>
+                        <div class="input-group">
+                            <label for="lon">Lon</label>
+                            <input type="number" id="lon" step="0.0001" value="126.9780" class="apple-input px-1 text-center">
+                        </div>
+                        <div class="input-group">
+                            <label for="alt">Alt(m)</label>
+                            <input type="number" id="alt" value="0" class="apple-input px-1 text-center">
+                        </div>
+                        <div class="input-group">
+                            <label for="tz">TZ</label>
+                            <input type="number" id="tz" value="9" class="apple-input px-1 text-center">
+                        </div>
+                    </div>
+                    <p id="form-message" class="text-[11px] text-gray-400 min-h-[16px]" role="status" aria-live="polite"></p>
+                    <button type="button" onclick="runCalc()" class="apple-btn apple-btn-gray w-full mt-1 font-semibold">Calculate</button>
+                </div>
+            </div>
+
+            <div class="flex-1 glass-panel w-full" id="output-panel-1">
+                <div class="px-4 py-3 border-b border-white/10 bg-white/5 flex justify-end items-center gap-2">
+                    <div class="flex gap-3 text-[10px] text-gray-400 bg-black/20 px-2 py-1 rounded">
+                        <span id="angle-asc">ASC: <span class="text-white">-</span></span>
+                        <span class="text-gray-600">|</span>
+                        <span id="angle-mc">MC: <span class="text-white">-</span></span>
+                        <span class="text-gray-600">|</span>
+                        <span id="angle-fort">Fort: <span class="text-white">-</span></span>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto custom-scrollbar">
+                    <table class="w-full">
+                        <thead>
+                            <tr>
+                                <th>Body</th><th>Sign</th><th>Deg</th>
+                                <th>Lord</th><th>Dig</th>
+                                <th>Time</th><th>Space</th> 
+                                <th>Term</th><th>Dec</th><th>Trip</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mergedTableBody">
+                            <tr><td colspan="10" class="py-10 text-gray-500">Calculating...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 p-6 flex flex-col relative bg-black border-r border-white/5 min-h-[600px] lg:min-w-[860px]">
+            <div class="glass-panel w-full h-full flex flex-col shadow-2xl relative show-lines" id="tablePanel">
+                <div class="flex-none px-4 pt-2 relative z-20 bg-[#1c1c1e]/90">
+                    <table class="w-full dignity-table border-collapse table-fixed">
+                        <thead>
+                            <tr>
+                                <th class="w-10 text-gray-500">Hs</th>
+                                <th class="w-12 text-gray-500">Sign</th>
+                                <th class="w-8 text-gray-500 text-[10px] text-center"><span class="text-gray-600">👁</span></th>
+                                <th class="text-gray-400">Planets</th>
+                                <th class="w-32 font-normal">
+                                    <div class="flex justify-between px-1 text-[9px] text-gray-500 uppercase tracking-tighter">
+                                        <div class="flex justify-between w-full border-r border-white/20 pr-1 mr-1">
+                                            <span class="w-1/2 text-center">Rul</span>
+                                            <span class="w-1/2 text-center">Exl</span>
+                                        </div>
+                                        <div class="flex justify-between w-full">
+                                            <span class="w-1/2 text-center">Det</span>
+                                            <span class="w-1/2 text-center">Fal</span>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="w-32 text-gray-500 text-[10px] uppercase lots-separator" style="letter-spacing: 0.5px;">Lots</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <div class="flex-1 overflow-y-auto custom-scrollbar px-4 pb-4 relative" id="tableScrollArea">
+                    <svg id="aspectSvg" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style="min-height: 100%; display: none;"></svg>
+                    <table class="w-full dignity-table border-collapse table-fixed relative z-10">
+                        <colgroup>
+                            <col class="w-10"><col class="w-12"><col class="w-8"><col><col class="w-32"><col class="w-32">
+                        </colgroup>
+                        <tbody id="dignity-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="absolute bottom-4 left-0 w-full text-center pointer-events-none z-30">
+                    <p id="status-text" class="text-xs text-gray-600 bg-black/50 inline-block px-3 py-1 rounded-full backdrop-blur-sm">
+                         Blinking = Dode • Static = Natal • Alternate = Both in same Sign
+                    </p>
+                </div>
+            </div>
+        </div>
+
+<div class="flex-none w-full lg:w-[260px] flex flex-col items-center justify-start p-4 bg-[#0a0a0a] relative gap-6 overflow-y-auto custom-scrollbar">
+    
+    <div class="relative flex flex-col items-center mt-4">
+        <div class="wheel-container" id="ascWheelWrapper" style="width: 230px; height: 230px;">
+            <div class="indicator"></div>
+            <div class="wheel" id="ascWheel"></div>
+            <div class="center-marker" style="width: 70px; height: 70px;">
+                <span id="center-asc-icon" class="text-4xl text-white font-light symbol-font">-</span>
+            </div>
+        </div>
+        <div class="text-[10px] text-gray-500 text-center mt-2">
+            Natal Chart<br>
+
+        </div>
+    </div>
+
+
+
+</div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

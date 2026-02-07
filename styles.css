@@ -1,0 +1,466 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000000;
+            color: #f5f5f7;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .symbol-font {
+            font-family: 'Noto Sans Symbols 2', sans-serif;
+            font-variant-emoji: text;
+            line-height: 1;
+        }
+
+        /* 휠 스타일 */
+        .wheel-container {
+            position: relative;
+            margin: 0 auto;
+            touch-action: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .wheel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: radial-gradient(circle, #1c1c1e 0%, #000000 100%);
+            transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none; 
+        }
+        
+        .wheel-item {
+            position: absolute;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .wheel-item.active {
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+            font-weight: bold;
+        }
+
+        .wheel-item.ruled-active {
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+            font-weight: 800;
+            transform: scale(1.3);
+            z-index: 10;
+            opacity: 1 !important;
+        }
+
+        .asc-item { width: 36px; height: 36px; font-size: 1.4rem; font-weight: 300; }
+
+        .center-marker {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: rgba(28, 28, 30, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* 패널 공통 스타일 */
+        .glass-panel {
+            background: rgba(28, 28, 30, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Input Styles */
+        .input-group label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #86868b;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .apple-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.8rem;
+            color: #f5f5f7;
+            transition: all 0.2s;
+            outline: none;
+        }
+        .apple-input:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #007AFF;
+            box-shadow: 0 0 0 1px rgba(0, 122, 255, 0.3);
+        }
+        .apple-btn {
+            background: #007AFF;
+            color: white;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .apple-btn:hover { background: #0062cc; }
+        
+        .apple-btn-gray {
+            background: #3f3f46; 
+            color: #e4e4e7;
+        }
+        .apple-btn-gray:hover {
+            background: #52525b;
+        }
+        
+        .apple-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5f7;
+        }
+        .apple-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 테이블 공통 스타일 */
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            font-weight: 500;
+            color: #86868b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 2px;
+            text-align: center;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(255,255,255,0.02);
+        }
+        td {
+            padding: 4px 2px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.9rem;
+            text-align: center;
+            vertical-align: middle;
+            color: #d1d5db;
+        }
+        
+        .dignity-table td { font-size: 1.1rem; height: 52px; }
+        
+        .clickable-cell { cursor: pointer; }
+        .clickable-cell:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .cell-btn {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            padding: 4px 0;
+            font-size: inherit;
+            font-weight: inherit;
+            color: inherit;
+            line-height: 1;
+            text-align: center;
+        }
+        .cell-btn:focus-visible {
+            outline: 2px solid #0a84ff;
+            outline-offset: -1px;
+        }
+
+        .active-house-cell { 
+            background-color: #007AFF; 
+            color: white !important; 
+            box-shadow: 0 0 10px rgba(0, 122, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        .dimmed { opacity: 0.2 !important; filter: grayscale(100%); }
+        
+        .indicator {
+            position: absolute;
+            top: 50%; left: -10px;
+            transform: translateY(-50%);
+            width: 0; height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 8px solid #0a84ff;
+            filter: drop-shadow(0 0 4px #0a84ff);
+            z-index: 20;
+        }
+
+        /* --- PLANET BUTTON STYLES --- */
+        .planet-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 38px; 
+            /* Fixed Slot Mode Logic uses specific margins below */
+            border-radius: 6px; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0.1; /* Default Dimmed */
+            filter: grayscale(100%);
+            position: relative; z-index: 20;
+            flex-shrink: 0; 
+            border: none;
+            background: transparent;
+            padding: 0;
+            font: inherit;
+        }
+
+        /* Fixed Slot Spacing (For Planets) */
+        .planet-fixed {
+            margin: 0 1px; /* Tighter for fixed slots */
+        }
+        /* Compact Spacing (For Lots) */
+        .planet-compact {
+            margin: 0 2px;
+        }
+
+        .planet-btn:hover { 
+            background-color: rgba(255,255,255,0.1); 
+            transform: translateY(-1px);
+            opacity: 0.5;
+        }
+
+        .planet-btn:focus-visible {
+            outline: 2px solid #0a84ff;
+            outline-offset: 2px;
+        }
+
+        .planet-btn.active { 
+            opacity: 1;
+            filter: grayscale(0%);
+            background-color: rgba(255,255,255,0.05); 
+        }
+        
+        /* Placeholder for Empty Fixed Slots */
+        .planet-placeholder {
+            opacity: 0 !important;
+            pointer-events: none;
+            width: 32px;
+            margin: 0 1px;
+        }
+
+        .planet-btn.focused {
+            transform: scale(1.2);
+            background-color: rgba(255,255,255,0.15);
+            box-shadow: 0 0 15px currentColor;
+            z-index: 50;
+            border: 1px solid rgba(255,255,255,0.3);
+            opacity: 1 !important;
+        }
+
+        .planet-btn.network-connected {
+            opacity: 1 !important;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+        }
+
+        .planet-btn.dimmed-network {
+            opacity: 0.15 !important;
+            filter: grayscale(100%);
+            transform: scale(0.9);
+        }
+
+        .planet-btn.planet-off {
+            opacity: 0.35 !important; 
+            filter: grayscale(100%);
+            transform: scale(0.85);
+        }
+        
+        .row-highlight-text {
+            font-weight: 800 !important;
+            text-shadow: 0 0 10px currentColor;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .text-symbol-btn {
+            font-size: 0.7rem !important; 
+            font-weight: 700 !important; 
+            letter-spacing: -0.5px;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 50% !important;
+            line-height: 26px !important;
+            text-align: center;
+            margin-top: 5px; 
+        }
+
+        /* Dignity & Text Styles */
+        .dignity-item { transition: all 0.3s ease; opacity: 0.6; }
+        .dignity-item.highlight { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 20px currentColor; transform: scale(1.2); font-weight: bold; }
+        .dignity-item.reception-active { opacity: 1; filter: grayscale(0%); font-weight: 700; transform: scale(1.0); }
+        .dignity-item.dimmed-dignity { opacity: 0.1; filter: grayscale(100%); }
+        .dignity-label { font-size: 8px; font-weight: 700; margin-bottom: 2px; height: 10px; line-height: 10px; }
+        .label-rul { color: #60a5fa; } .label-exl { color: #a78bfa; } .label-det { color: #f87171; } .label-fal { color: #fb923c; } .label-none { color: transparent; }
+
+        .rx { color: #f87171; font-weight: bold; font-size: 0.7em; vertical-align: top; margin-left: 2px; }
+        .good { color: #60a5fa; font-weight: bold; }
+        .bad { color: #f87171; }
+        .peregrine { color: #9ca3af; font-style: normal !important; font-size: 0.8em; }
+
+        .sect-yes { color: #60a5fa; font-weight: bold; }
+        .sect-no { color: #6b7280; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+        .toggle-switch { display: flex; background: #1c1c1e; border-radius: 20px; padding: 2px; border: 1px solid #333; cursor: pointer; }
+        .toggle-option {
+            padding: 4px 12px;
+            font-size: 10px;
+            border-radius: 18px;
+            color: #888;
+            transition: all 0.2s;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .toggle-option:focus-visible {
+            outline: 2px solid #0a84ff;
+            outline-offset: 1px;
+        }
+        .toggle-option.active { background: #3a3a3c; color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+
+        .aspect-line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4, 6; animation: dash 30s linear infinite; transition: stroke-width 0.2s, stroke-opacity 0.3s; }
+        .aspect-line:hover { stroke-width: 4 !important; filter: drop-shadow(0 0 5px currentColor); z-index: 50; }
+        @keyframes dash { from { stroke-dashoffset: 500; } to { stroke-dashoffset: 0; } }
+
+        .trip-cell { transition: opacity 0.3s; }
+        .show-lines .trip-cell { opacity: 0.2; }
+        
+        .planet-dots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 24px;
+            margin-top: 4px;
+            gap: 2px;
+        }
+        .planet-dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 2px rgba(0,0,0,0.8);
+        }
+        .planet-star {
+            font-size: 10px; color: #fbbf24; text-shadow: 0 0 5px #fbbf24;
+        }
+
+        .fortuna-mark {
+            font-size: 8px; color: #f472b6; font-weight: bold; line-height: 1; margin-top: 1px; text-shadow: 0 0 2px #f472b6;
+        }
+        
+        .nowrap-scroll {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin-top: -10px;
+            margin-bottom: -10px;
+
+            padding-left: 10px;  
+            padding-right: 10px; 
+            
+            align-items: center; 
+        }
+        .nowrap-scroll::-webkit-scrollbar { display: none; }
+
+        .row-base-active {
+            background-color: rgba(255, 255, 255, 0.12) !important; /* 기준 하우스 */
+            border-left: 3px solid #0a84ff;
+        }
+        .row-filter-active {
+            background-color: rgba(255, 255, 255, 0.08); /* 필터된 하우스 */
+        }
+        
+        .lots-separator {
+            border-left: 1px solid rgba(255,255,255,0.15);
+            padding-left: 8px;
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        /* --- DODE & CONFLICT ANIMATION STYLES --- */
+
+        /* 1. Blink Effect for Dode (Single) */
+        @keyframes blink-effect {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; filter: grayscale(50%); }
+        }
+        .dode-active {
+            animation: blink-effect 1.5s infinite ease-in-out;
+            /* Border Removed as requested */
+        }
+
+        /* 2. Conflict Container */
+        .conflict-container {
+            position: relative;
+            width: 32px; height: 38px;
+            margin: 0 1px;
+        }
+
+        /* 3. Toggle Animations for Conflict */
+        /* Cycle: 4 seconds total. 0-2s Dode (Blinking), 2-4s Natal (Static) */
+        
+        @keyframes show-dode-cycle {
+            0%, 45% { opacity: 1; z-index: 10; }
+            50%, 100% { opacity: 0; z-index: 0; }
+        }
+        
+        @keyframes show-natal-cycle {
+            0%, 45% { opacity: 0; z-index: 0; }
+            50%, 95% { opacity: 1; z-index: 10; }
+            100% { opacity: 0; z-index: 0; }
+        }
+
+        .conflict-dode {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            animation: show-dode-cycle 4s infinite, blink-effect 0.8s infinite; /* Blinks fast while visible */
+        }
+
+        .conflict-natal {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            animation: show-natal-cycle 4s infinite; /* Static when visible */
+        }
+
